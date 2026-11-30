@@ -28,7 +28,7 @@
   <div class="inner">
     <div class="brand">财经<span>早报</span></div>
     <div class="issue">每个交易日 09:20 盘前自动生成</div>
-    <div class="stamp">最近构建 <b>2026-11-30 09:3x（第 021 期盘前版）</b> · <a href="https://wmr-ram.github.io/financial-weekly/">财经周报</a></div>
+    <div class="stamp">最近构建 <b>2026-11-30 15:3x（第 021 期已收盘验证）</b> · <a href="https://wmr-ram.github.io/financial-weekly/">财经周报</a></div>
   </div>
 </header>
 
@@ -46,10 +46,10 @@
     <h2><span class="no">01</span>早报归档</h2>
     <div class="grid" style="gap:12px">
       <a class="wk" href="daily/2026-11-30.html">
-        <span class="id">2026-11-30 · 第 021 期 · 盘前版</span>
+        <span class="id">2026-11-30 · 第 021 期 · 已收盘验证</span>
         <div class="t">政策底极端普涨日：涨停集中半导体，今日防冲高回落</div>
         <div class="d">复盘：11-27 国常会稳市表态引爆午后行情，沪指涨逾三个点收 3606，两市近两万亿、涨停 417 家跌停零家，双创创历史单日第三大涨幅。分析：涨停集中在半导体 64 家与 IT 服务 34 家为主的技术链，主力净额前五全是科技概念，属主线确认；但首板 388 家、梯队靠 6 板单点，广度极端纵深未复。政策：证监会部署五方面研究增量政策，融资保证金降至八成今日生效，央行今晨放量续作隔夜呵护跨月；301 拟税细则仍未落地。预测：倾向基准偏高烈度衰减， PMI 与首小时量能是试金石；风险在情绪大高潮次日冲高回落。</div>
-        <div class="row"><span>00 今日三条</span><span>02 保证金新规今日生效</span><span>03 三情景与三条候选</span><span>04 当日 OMO 到手</span><span>05 主线三证据确认</span><span>06 涨停集中技术链</span><span>07 科技链外部锚</span><span>09 多空并列</span></div>
+        <div class="row"><span>00 今日三条</span><span>02 保证金新规今日生效</span><span>03 三情景与三条候选</span><span>04 当日 OMO 到手</span><span>05 主线三证据确认</span><span>06 涨停集中技术链</span><span>07 科技链外部锚</span><span>09 多空并列</span><span>收盘验证</span></div>
       </a>
       <a class="wk" href="daily/2026-11-27.html">
         <span class="id">2026-11-27 · 第 020 期 · 已收盘验证</span>
@@ -181,26 +181,26 @@
 
 <script src="assets/js/ticker.js?v=2026-11-25a"></script>
 <script>
-/* 快照为 2026-11-27 A 股与日韩港收盘完成根（push2his 15:3x）＋美股 11-25 收盘（11-26 感恩节休市）；A50 为连续口径快照，开盘后由 ticker.js 轮询覆盖 */
+/* 快照为 2026-11-30 A 股收盘完成根（push2his 15:3x）＋日韩当日收盘（push2 ulist 15:4x）；美股为 11-27 周五收盘、恒指 16:00 未收不取收盘值、A50 为新浪 15:3x 连续口径快照，开盘后由 ticker.js 轮询覆盖 */
 window.FW_TICK = [
-  {name:"上证",     em:"1.000001", tc:"sh000001", dec:2, snapshot:{price:3606.49, pct:3.73}},
-  {name:"深成",     em:"0.399001", tc:"sz399001", dec:2, snapshot:{price:10814.02, pct:7.24}},
-  {name:"沪深300",  em:"1.000300", tc:"sh000300", dec:2, snapshot:{price:4063.06, pct:4.17}},
-  {name:"中证A500", em:"1.000510", tc:"sh000510", dec:2, snapshot:{price:4853.29, pct:5.16}},
-  {name:"科创50",   em:"1.000688", tc:"sh000688", dec:2, snapshot:{price:1346.25, pct:15.07}},
-  {name:"创业板",   em:"0.399006", tc:"sz399006", dec:2, snapshot:{price:2443.96, pct:11.61}},
-  {name:"中证红利", em:"1.000922", tc:"sh000922", dec:2, snapshot:{price:5483.72, pct:0.07}},
-  {name:"红利低波", em:"2.H30269",               dec:2, snapshot:{price:11396.41, pct:-0.96}},
-  {name:"标普红利低波50", em:"1.515450",         dec:3, snapshot:{price:1.499, pct:-0.86}},
-  {name:"A50期指",  em:"104.CN00Y",              dec:2, snapshot:{price:13058.38, pct:4.36}},
-  {name:"半导体ETF",em:"251.SOX",  tc:"usSMH",   dec:2, snapshot:{price:422.46, pct:-1.01}},
-  {name:"恒生",     em:"100.HSI",  tc:"hkHSI",   dec:2, snapshot:{price:22660.49, pct:1.95}},
-  {name:"纳指100",  tc:"usNDX",                  dec:2, snapshot:{price:26046.90, pct:-0.64}},
-  {name:"纳指综合", tc:"usIXIC",                 dec:2, snapshot:{price:23585.80, pct:-0.62}},
-  {name:"标普500",  em:"100.SPX",  tc:"usINX",   dec:2, snapshot:{price:7182.78, pct:-0.25}},
-  {name:"道指",     tc:"usDJI",                  dec:2, snapshot:{price:50182.95, pct:0.33}},
-  {name:"韩国KOSPI", em:"100.KS11",              dec:2, snapshot:{price:4915.68, pct:4.34}},
-  {name:"日经225",   em:"100.N225",              dec:2, snapshot:{price:58711.11, pct:2.11}}
+  {name:"上证",     em:"1.000001", tc:"sh000001", dec:2, snapshot:{price:3674.49, pct:1.89}},
+  {name:"深成",     em:"0.399001", tc:"sz399001", dec:2, snapshot:{price:11153.74, pct:3.14}},
+  {name:"沪深300",  em:"1.000300", tc:"sh000300", dec:2, snapshot:{price:4114.32, pct:1.26}},
+  {name:"中证A500", em:"1.000510", tc:"sh000510", dec:2, snapshot:{price:4948.34, pct:1.96}},
+  {name:"科创50",   em:"1.000688", tc:"sh000688", dec:2, snapshot:{price:1422.00, pct:5.63}},
+  {name:"创业板",   em:"0.399006", tc:"sz399006", dec:2, snapshot:{price:2542.18, pct:4.02}},
+  {name:"中证红利", em:"1.000922", tc:"sh000922", dec:2, snapshot:{price:5466.81, pct:-0.31}},
+  {name:"红利低波", em:"2.H30269",               dec:2, snapshot:{price:11342.47, pct:-0.47}},
+  {name:"标普红利低波50", em:"1.515450",         dec:3, snapshot:{price:1.487, pct:-0.80}},
+  {name:"A50期指",  em:"104.CN00Y",              dec:2, snapshot:{price:13058.84, pct:-0.03}},
+  {name:"半导体ETF",em:"251.SOX",  tc:"usSMH",   dec:2, snapshot:{price:440.06, pct:4.17}},
+  {name:"恒生",     em:"100.HSI",  tc:"hkHSI",   dec:2, snapshot:{price:22879.00, pct:0.81}},
+  {name:"纳指100",  tc:"usNDX",                  dec:2, snapshot:{price:26726.39, pct:2.61}},
+  {name:"纳指综合", tc:"usIXIC",                 dec:2, snapshot:{price:24129.50, pct:2.31}},
+  {name:"标普500",  em:"100.SPX",  tc:"usINX",   dec:2, snapshot:{price:7297.49, pct:1.60}},
+  {name:"道指",     tc:"usDJI",                  dec:2, snapshot:{price:50774.94, pct:1.18}},
+  {name:"韩国KOSPI", em:"100.KS11",              dec:2, snapshot:{price:5221.17, pct:6.21}},
+  {name:"日经225",   em:"100.N225",              dec:2, snapshot:{price:60070.75, pct:2.32}}
 ];
 </script>
 </body>
