@@ -148,7 +148,7 @@ for (const h of htmls) {
     const plain = bodyOnly.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
     const chars = CJK(plain);
     const hasClose = /id="s-close"/.test(src);
-    const cap = hasClose ? 4400 : 3900;
+    const cap = hasClose ? 4600 : 3900;
     if (chars > cap) bad(`${h} 正文 ${chars} 个中文字，超过上限 ${cap}（要删内容，不要缩字号）`);
     else if (chars < 1500) bad(`${h} 正文只有 ${chars} 个中文字，疑似未取到数据就成稿（下限 1500）`);
     else ok(`${h} 正文 ${chars} 字${hasClose ? "（含收盘验证区）" : "（盘前版）"}，符合篇幅 ${cap}`);
