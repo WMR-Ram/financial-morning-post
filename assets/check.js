@@ -204,6 +204,42 @@ for (const h of htmls) {
       if (uncolored > 3) bad(h + ` 表格里有 ${uncolored} 个带符号涨跌单元格没加 class="up|down"（红涨绿跌，用户 2026-11-25 要求）`);
       if (!dense) ok(h + " 结论先行：每节 verdict 齐、涨跌停集中度已写明、数值密度与涨跌着色合规");
     }
+
+    /* 用户 2026-12-07 追加两条：① 政策与海内外信息每条要写明利好/利空/中性；
+       ② 正文少用行话、句子写短（"你是写给人看的"）。只对 2026-12-08（含）之后生效。 */
+    if (path.basename(h, ".html") >= "2026-12-08") {
+      const BANNED = ["分母端", "分子端", "贴现率", "风险溢价", "久期", "剪刀差", "beta", "alpha", "风险偏好",
+        "映射方向", "右侧拐点", "左侧", "筹码结构", "惜售", "夺路", "跷跷板", "高低切", "风格漂移", "敞口",
+        "暴露", "资金再配置", "负债端", "承接", "兑现", "避险定价", "量级互核", "鹰派", "鸽派", "定价",
+        "抽血", "失血", "止血", "退坡", "托底", "呵护", "拥挤度", "逆风"];
+      const jcount = (t) => { let n = 0; for (const w of BANNED) { const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"); n += (t.match(re) || []).length; } return n; };
+      const secs2 = [...src.matchAll(/<section id="(s\d)">([\s\S]*?)<\/section>/g)];
+      const strip = (x) => x.replace(/<table[\s\S]*?<\/table>/g, " ").replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
+      for (const m of secs2) {
+        const body = strip(m[2]);
+        const cjk = CJK(body), j = jcount(body);
+        if (cjk > 60 && j * 100 / cjk > 3) bad(`${h} §${m[1]} 每百字行话 ${(j * 100 / cjk).toFixed(1)} 个，超过 3 个——写给人看（规范 §3.0 第 5 条）`);
+        const v = m[2].match(/<p class="verdict">([\s\S]*?)<\/p>/);
+        if (v) {
+          const jv = jcount(v[1].replace(/<[^>]+>/g, " "));
+          if (jv > 0) bad(`${h} §${m[1]} 结论句里有 ${jv} 个行话（必须为 0）——结论要大白话，例："费城半导体跌 6.4%，对国内 AI 硬件股票是坏消息"，不写"映射方向向下"`);
+        }
+      }
+      const allPlain = secs2.map(m => strip(m[2])).join(" ");
+      const sents = allPlain.split(/[。；]/).map(x => x.trim()).filter(x => x.length > 6);
+      const longs = sents.filter(x => CJK(x) > 60).length;
+      if (sents.length && longs * 100 / sents.length > 10) bad(h + ` 超 60 字的句子占 ${(longs * 100 / sents.length).toFixed(0)}%（上限 10%）——长句拆短，一句只说一件事`);
+      for (const pair of [["s2", "02 政策与信息面"], ["s7", "07 隔夜海外与外部信号"]]) {
+        const m = secs2.find(x => x[1] === pair[0]);
+        if (!m) { bad(h + ` 缺少 §${pair[1]}（新节序）`); continue; }
+        const items = [...m[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => x[1])
+          .concat([...m[2].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(x => x[1]).filter(t => /<td/.test(t)));
+        if (!items.length) { bad(h + ` §${pair[1]} 没解析到条目，结构变了要同步改 check.js`); continue; }
+        const untagged = items.filter(t => !/class="(pos|neg|neu)"|利好|利空|中性/.test(t)).length;
+        if (untagged) bad(h + ` §${pair[1]} ${items.length} 条里有 ${untagged} 条没标 利好/利空/中性（用户 2026-12-07：要写明白性质，不能只标四态）`);
+        else ok(h + ` §${pair[1]} ${items.length} 条全部标了利好/利空/中性`);
+      }
+    }
     if (!/510300|588000|512890|159352|515450|510050|510500|512100|515180|510210/.test(src)) bad(h + " 正文缺少宽基 ETF 锚（规范 §04 要求写 ETF 全称＋代码＋跟踪指数，见 assets/fetch_etf_anchor.js）");
     const mDate = path.basename(h, ".html");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(mDate)) bad(h + " 文件名必须是 YYYY-MM-DD.html");

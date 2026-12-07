@@ -2,3 +2,5 @@
 .tmp/
 em_concepts.json
 nul
+zprobe*
+tmp/

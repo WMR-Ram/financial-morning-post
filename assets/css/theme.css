@@ -255,3 +255,8 @@ footer.pager a:hover { border-color: var(--acc); color: var(--txt); text-decorat
   text-align: center; font-family: var(--mono); font-size: 10.5px; color: var(--txt-3);
   padding: 2px 0 6px;
 }
+/* 利好／利空／中性判断标签（2026-11-25 用户要求政策与海外必须写明性质；红＝利好、绿＝利空，与涨红跌绿一致） */
+.tag-pos,.pos,.neg,.neu{display:inline-block;font-weight:700;border-radius:4px;padding:0 5px;font-size:.92em}
+.pos{color:var(--up);border:1px solid #4d2226;background:#1c1216}
+.neg{color:var(--down);border:1px solid #1d4b3a;background:#0f1a17}
+.neu{color:var(--txt-2);border:1px solid var(--line);background:#12171f}
